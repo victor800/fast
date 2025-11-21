@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Comercios - WYLL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(236, 235, 235, 0.1);
+        }
+        .badge-active {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-motorcycle text-orange-500 text-3xl mr-3"></i>
+                        <span class="text-2xl font-bold text-gray-800">WYLL<span class="text-orange-500">Fast</span></span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-gray-600 hover:text-orange-500">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute top-0 right-0 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=FF6B35&color=fff" class="w-10 h-10 rounded-full" alt="Admin">
+                        <span class="text-gray-700 font-medium">Administrador</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-lg min-h-screen">
+            <nav class="mt-5 px-2">
+                <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-tachometer-alt w-5 mr-3"></i>
+                    Dashboard
+                </a>
+                <a href="index.html" class="flex items-center px-4 py-3 bg-orange-500 text-white rounded-lg mb-1">
+                    <i class="fas fa-store w-5 mr-3"></i>
+                    Comercios
+                </a>
+                <a href="repartidores.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-biking w-5 mr-3"></i>
+                    Repartidores
+                </a>
+                <a href="clientes.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-users w-5 mr-3"></i>
+                    Clientes
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-shopping-bag w-5 mr-3"></i>
+                    Pedidos
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-dollar-sign w-5 mr-3"></i>
+                    Tarifas
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-chart-line w-5 mr-3"></i>
+                    Reportes
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-cog w-5 mr-3"></i>
+                    Configuración
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+            
+            <!-- Header -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-800">Gestión de Comercios</h1>
+                        <p class="text-gray-600 mt-1">Administra los restaurantes y tiendas afiliadas</p>
+                    </div>
+                    <button onclick="abrirModalCrear()" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg flex items-center space-x-2 shadow-lg transition">
+                        <i class="fas fa-plus"></i>
+                        <span>Nuevo Comercio</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Total Comercios</p>
+                            <p class="text-3xl font-bold text-gray-800 mt-2">45</p>
+                        </div>
+                        <div class="bg-blue-100 p-4 rounded-full">
+                            <i class="fas fa-store text-blue-500 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Activos</p>
+                            <p class="text-3xl font-bold text-green-600 mt-2">38</p>
+                        </div>
+                        <div class="bg-green-100 p-4 rounded-full">
+                            <i class="fas fa-check-circle text-green-500 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Inactivos</p>
+                            <p class="text-3xl font-bold text-red-600 mt-2">7</p>
+                        </div>
+                        <div class="bg-red-100 p-4 rounded-full">
+                            <i class="fas fa-times-circle text-red-500 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Ventas Hoy</p>
+                            <p class="text-3xl font-bold text-orange-600 mt-2">$2.5M</p>
+                        </div>
+                        <div class="bg-orange-100 p-4 rounded-full">
+                            <i class="fas fa-chart-line text-orange-500 text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Buscar</label>
+                        <div class="relative">
+                            <input type="text" id="searchInput" placeholder="Nombre del comercio..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Categoría</label>
+                        <select id="categoriaFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option value="">Todas</option>
+                            <option value="restaurante">Restaurante</option>
+                            <option value="tienda">Tienda</option>
+                            <option value="supermercado">Supermercado</option>
+                            <option value="farmacia">Farmacia</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Estado</label>
+                        <select id="estadoFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option value="">Todos</option>
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Ciudad</label>
+                        <select id="ciudadFilter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option value="">Todas</option>
+                            <option value="medellin">Medellín</option>
+                            <option value="barranquilla">Barranquilla</option>
+                            <option value="cartagena">Cartagena</option>
+                            <option value="santa-marta">Santa Marta</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comercios Grid -->
+            <div id="comerciosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-6">
+                <!-- Los datos se cargarán dinámicamente con JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="mt-6 flex justify-between items-center">
+                <div class="text-sm text-gray-700">
+                    Mostrando <span class="font-medium">1</span> a <span class="font-medium">16</span> de <span class="font-medium">16</span> resultados
+                </div>
+                <div class="flex space-x-2">
+                    <button class="px-4 py-2 bg-gray-200 text-gray-600 rounded-lg hover:bg-gray-300">Anterior</button>
+                    <button class="px-4 py-2 bg-orange-500 text-white rounded-lg">1</button>
+                    <button class="px-4 py-2 bg-gray-200 text-gray-600 rounded-lg hover:bg-gray-300">Siguiente</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal Crear/Editar Comercio -->
+    <div id="modalComercio" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="bg-orange-500 text-white px-6 py-4 flex justify-between items-center rounded-t-lg">
+                <h3 class="text-xl font-bold" id="modalTitle">Nuevo Comercio</h3>
+                <button onclick="cerrarModal()" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="formComercio" class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nombre del Comercio *</label>
+                        <input type="text" id="nombreComercio" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Categoría *</label>
+                        <select id="categoria" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option value="">Seleccionar...</option>
+                            <option value="restaurante">Restaurante</option>
+                            <option value="tienda">Tienda</option>
+                            <option value="supermercado">Supermercado</option>
+                            <option value="farmacia">Farmacia</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Ciudad *</label>
+                        <select id="ciudad" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option value="">Seleccionar...</option>
+                            <option value="medellin">Medellín</option>
+                            <option value="barranquilla">Barranquilla</option>
+                            <option value="cartagena">Cartagena</option>
+                            <option value="santa-marta">Santa Marta</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Dirección *</label>
+                        <input type="text" id="direccion" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Teléfono *</label>
+                        <input type="tel" id="telefono" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                        <input type="email" id="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Comisión (%) *</label>
+                        <input type="number" id="comision" min="0" max="100" step="0.1" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Estado</label>
+                        <select id="estado" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Descripción</label>
+                        <textarea id="descripcion" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" onclick="cerrarModal()" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-6 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+                        <i class="fas fa-save mr-2"></i>Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Datos de ejemplo de comercios
+        const comercios = [
+            { id: 1, nombre: "McDonald's", categoria: "restaurante", ciudad: "Medellin", direccion: "Calle 72 #52-87", telefono: "300-1234567", email: "mcdonalds@example.com", comision: 15, estado: "activo", descripcion: "Comida rápida internacional", imagen: "data:image/jpeg;base64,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" },
+            { id: 2, nombre: "KFC", categoria: "restaurante", ciudad: "Medellin", direccion: "Av. Circunvalar #10-20", telefono: "300-2345678", email: "kfc@example.com", comision: 18, estado: "activo", descripcion: "Pollo frito y más", imagen: "https://ui-avatars.com/api/?name=KFC&background=E4002B&color=fff&size=200" },
+            { id: 3, nombre: "El Corral", categoria: "restaurante", ciudad: "Medellin", direccion: "Centro Comercial Caribe Plaza", telefono: "300-3456789", email: "elcorral@example.com", comision: 20, estado: "activo", descripcion: "Hamburguesas colombianas", imagen: "https://ui-avatars.com/api/?name=EC&background=8B0000&color=fff&size=200" },
+            { id: 4, nombre: "Pizza Hut", categoria: "restaurante", ciudad: "Medellin", direccion: "Calle 15 #3-50", telefono: "300-4567890", email: "pizzahut@example.com", comision: 17, estado: "activo", descripcion: "Pizzas y pastas", imagen: "https://ui-avatars.com/api/?name=PH&background=EE3124&color=fff&size=200" },
+            { id: 5, nombre: "Subway", categoria: "restaurante", ciudad: "Medellin", direccion: "Calle 93 #43-99", telefono: "300-5678901", email: "subway@example.com", comision: 14, estado: "activo", descripcion: "Sandwiches y ensaladas", imagen: "https://ui-avatars.com/api/?name=SW&background=00944B&color=fff&size=200" },
+            { id: 6, nombre: "Starbucks", categoria: "restaurante", ciudad: "Medellin", direccion: "Buenavista Mall", telefono: "300-6789012", email: "starbucks@example.com", comision: 16, estado: "activo", descripcion: "Café y bebidas", imagen: "https://ui-avatars.com/api/?name=SB&background=00704A&color=fff&size=200" },
+            { id: 7, nombre: "Crepes & Waffles", categoria: "restaurante", ciudad: "Medellin", direccion: "Centro Histórico", telefono: "300-7890123", email: "crepes@example.com", comision: 19, estado: "activo", descripcion: "Crepes dulces y salados", imagen: "https://ui-avatars.com/api/?name=CW&background=D4A574&color=000&size=200" },
+            { id: 8, nombre: "Domino's Pizza", categoria: "restaurante", ciudad: "Medellin", direccion: "Rodadero Sector 1", telefono: "300-8901234", email: "dominos@example.com", comision: 18, estado: "inactivo", descripcion: "Pizza delivery", imagen: "https://ui-avatars.com/api/?name=DP&background=0078AE&color=fff&size=200" },
+            { id: 9, nombre: "Presto", categoria: "restaurante", ciudad: "Medellin", direccion: "Calle 98 #52-165", telefono: "300-9012345", email: "presto@example.com", comision: 15, estado: "activo", descripcion: "Comida rápida colombiana", imagen: "https://ui-avatars.com/api/?name=PR&background=FF0000&color=fff&size=200" },
+            { id: 10, nombre: "Juan Valdez Café", categoria: "restaurante", ciudad: "Medellin", direccion: "Bocagrande", telefono: "301-0123456", email: "juanvaldez@example.com", comision: 12, estado: "activo", descripcion: "Café colombiano premium", imagen: "https://ui-avatars.com/api/?name=JV&background=8B4513&color=fff&size=200" },
+            { id: 11, nombre: "Frisby", categoria: "restaurante", ciudad: "Medellin", direccion: "Calle 84 #51B-32", telefono: "301-1234567", email: "frisby@example.com", comision: 16, estado: "activo", descripcion: "Pollo apanado", imagen: "https://ui-avatars.com/api/?name=FR&background=FFD700&color=000&size=200" },
+            { id: 12, nombre: "Éxito Express", categoria: "supermercado", ciudad: "Medellin", direccion: "Calle 76 #57-53", telefono: "301-2345678", email: "exito@example.com", comision: 10, estado: "activo", descripcion: "Supermercado de barrio", imagen: "https://ui-avatars.com/api/?name=EX&background=E30613&color=fff&size=200" },
+            { id: 13, nombre: "Farmacia Cruz Verde", categoria: "farmacia", ciudad: "Medellin", direccion: "Centro Comercial Ocean Mall", telefono: "301-3456789", email: "cruzverde@example.com", comision: 8, estado: "activo", descripcion: "Medicamentos y salud", imagen: "https://ui-avatars.com/api/?name=CV&background=00A859&color=fff&size=200" },
+            { id: 14, nombre: "D1", categoria: "tienda", ciudad: "Medellin", direccion: "Calle 45 #30-12", telefono: "301-4567890", email: "d1@example.com", comision: 9, estado: "activo", descripcion: "Tienda de descuento", imagen: "https://ui-avatars.com/api/?name=D1&background=FFD700&color=000&size=200" },
+            { id: 15, nombre: "Carulla", categoria: "supermercado", ciudad: "Medellin", direccion: "Manga Local 5", telefono: "301-5678901", email: "carulla@example.com", comision: 11, estado: "inactivo", descripcion: "Supermercado premium", imagen: "https://ui-avatars.com/api/?name=CA&background=00843D&color=fff&size=200" },
+            { id: 16, nombre: "Ara", categoria: "supermercado", ciudad: "Medellin", direccion: "Calle 30 #15-88", telefono: "301-6789012", email: "ara@example.com", comision: 9, estado: "activo", descripcion: "Supermercado económico", imagen: "https://ui-avatars.com/api/?name=AR&background=005DAA&color=fff&size=200" }
+        ];
+
+        let comerciosEditando = null;
+        let comerciosFiltrados = [...comercios];
+
+        // Función para renderizar las tarjetas de comercios
+        function renderizarComercios(lista = comerciosFiltrados) {
+            const grid = document.getElementById('comerciosGrid');
+            
+            if (lista.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fas fa-search text-gray-400 text-5xl mb-4"></i>
+                        <p class="text-gray-500 text-lg">No se encontraron comercios</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = lista.map(comercio => `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden card-hover relative">
+                    ${comercio.estado === 'activo' ? `
+                        <div class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full z-10">
+                            <i class="fas fa-circle text-xs mr-1 badge-active"></i>Disponible
+                        </div>
+                    ` : `
+                        <div class="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full z-10">
+                            <i class="fas fa-times-circle text-xs mr-1"></i>Cerrado
+                        </div>
+                    `}
+                    
+                    <!-- Imagen -->
+                    <div class="relative h-40 bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center overflow-hidden">
+                        <img src="${comercio.imagen}" alt="${comercio.nombre}" class="w-24 h-24 object-cover rounded-full border-4 border-white">
+                    </div>
+                    
+                    <!-- Contenido -->
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg text-gray-800 mb-1 truncate">${comercio.nombre}</h3>
+                        <div class="flex items-center text-sm text-gray-600 mb-2">
+                            <i class="fas fa-map-marker-alt text-orange-500 mr-1"></i>
+                            <span class="capitalize">${comercio.ciudad}</span>
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-tag text-orange-500 mr-1"></i>
+                            <span class="capitalize">${comercio.categoria}</span>
+                        </div>
+                        
+                        <div class="flex items-center text-sm text-gray-600 mb-3">
+                            <i class="fas fa-phone text-orange-500 mr-1"></i>
+                            <span>${comercio.telefono}</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mb-3 pb-3 border-b border-gray-200">
+                            <div>
+                                <p class="text-xs text-gray-500">Comisión</p>
+                                <p class="text-lg font-bold text-orange-600">${comercio.comision}%</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-gray-500">Estado</p>
+                                <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full ${
+                                    comercio.estado === 'activo' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                                }">
+                                    ${comercio.estado === 'activo' ? 'Activo' : 'Inactivo'}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Botones de acción -->
+                        <div class="flex space-x-2">
+                            <button onclick="verDetalles(${comercio.id})" class="flex-1 bg-orange-50 text-orange-600 px-3 py-2 rounded-lg hover:bg-orange-100 text-sm font-medium transition">
+                                <i class="fas fa-eye mr-1"></i>Ver
+                            </button>
+                            <button onclick="editarComercio(${comercio.id})" class="flex-1 bg-blue-50 text-blue-600 px-3 py-2 rounded-lg hover:bg-blue-100 text-sm font-medium transition">
+                                <i class="fas fa-edit mr-1"></i>Editar
+                            </button>
+                            <button onclick="eliminarComercio(${comercio.id})" class="bg-red-50 text-red-600 px-3 py-2 rounded-lg hover:bg-red-100 text-sm font-medium transition">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Función para aplicar filtros
+        function aplicarFiltros() {
+            const busqueda = document.getElementById('searchInput').value.toLowerCase();
+            const categoria = document.getElementById('categoriaFilter').value;
+            const estado = document.getElementById('estadoFilter').value;
+            const ciudad = document.getElementById('ciudadFilter').value;
+
+            comerciosFiltrados = comercios.filter(comercio => {
+                const cumpleBusqueda = comercio.nombre.toLowerCase().includes(busqueda) || 
+                                      comercio.ciudad.toLowerCase().includes(busqueda);
+                const cumpleCategoria = !categoria || comercio.categoria === categoria;
+                const cumpleEstado = !estado || comercio.estado === estado;
+                const cumpleCiudad = !ciudad || comercio.ciudad === ciudad;
+
+                return cumpleBusqueda && cumpleCategoria && cumpleEstado && cumpleCiudad;
+            });
+
+            renderizarComercios(comerciosFiltrados);
+        }
+
+        // Función para abrir el modal de creación
+        function abrirModalCrear() {
+            comerciosEditando = null;
+            document.getElementById('modalTitle').textContent = 'Nuevo Comercio';
+            document.getElementById('formComercio').reset();
+            document.getElementById('modalComercio').classList.remove('hidden');
+        }
+
+        // Función para cerrar el modal
+        function cerrarModal() {
+            document.getElementById('modalComercio').classList.add('hidden');
+            comerciosEditando = null;
+        }
+
+        // Función para editar un comercio
+        function editarComercio(id) {
+            const comercio = comercios.find(c => c.id === id);
+            if (!comercio) return;
+            
+            comerciosEditando = id;
+            document.getElementById('modalTitle').textContent = 'Editar Comercio';
+            document.getElementById('nombreComercio').value = comercio.nombre;
+            document.getElementById('categoria').value = comercio.categoria;
+            document.getElementById('ciudad').value = comercio.ciudad;
+            document.getElementById('direccion').value = comercio.direccion;
+            document.getElementById('telefono').value = comercio.telefono;
+            document.getElementById('email').value = comercio.email;
+            document.getElementById('comision').value = comercio.comision;
+            document.getElementById('estado').value = comercio.estado;
+            document.getElementById('descripcion').value = comercio.descripcion;
+            document.getElementById('modalComercio').classList.remove('hidden');
+        }
+
+        // Función para ver detalles
+        function verDetalles(id) {
+            const comercio = comercios.find(c => c.id === id);
+            if (!comercio) return;
+            
+            alert(`Detalles de ${comercio.nombre}\n\nDirección: ${comercio.direccion}\nTeléfono: ${comercio.telefono}\nEmail: ${comercio.email}\nDescripción: ${comercio.descripcion}`);
+        }
+
+        // Función para eliminar un comercio
+        function eliminarComercio(id) {
+            if (confirm('¿Estás seguro de que deseas eliminar este comercio?')) {
+                const index = comercios.findIndex(c => c.id === id);
+                if (index !== -1) {
+                    comercios.splice(index, 1);
+                    aplicarFiltros();
+                    alert('Comercio eliminado exitosamente');
+                }
+            }
+        }
+
+        // Manejar el formulario de comercios
+        document.getElementById('formComercio').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nuevoComercio = {
+                id: comerciosEditando || Date.now(),
+                nombre: document.getElementById('nombreComercio').value,
+                categoria: document.getElementById('categoria').value,
+                ciudad: document.getElementById('ciudad').value,
+                direccion: document.getElementById('direccion').value,
+                telefono: document.getElementById('telefono').value,
+                email: document.getElementById('email').value,
+                comision: parseFloat(document.getElementById('comision').value),
+                estado: document.getElementById('estado').value,
+                descripcion: document.getElementById('descripcion').value,
+                imagen: `https://ui-avatars.com/api/?name=${encodeURIComponent(document.getElementById('nombreComercio').value.substring(0, 2))}&background=${Math.floor(Math.random()*16777215).toString(16)}&color=fff&size=200`
+            };
+            
+            if (comerciosEditando) {
+                const index = comercios.findIndex(c => c.id === comerciosEditando);
+                if (index !== -1) {
+                    comercios[index] = nuevoComercio;
+                    alert('Comercio actualizado exitosamente');
+                }
+            } else {
+                comercios.push(nuevoComercio);
+                alert('Comercio creado exitosamente');
+            }
+            
+            cerrarModal();
+            aplicarFiltros();
+        });
+
+        // Event listeners para filtros
+        document.getElementById('searchInput').addEventListener('input', aplicarFiltros);
+        document.getElementById('categoriaFilter').addEventListener('change', aplicarFiltros);
+        document.getElementById('estadoFilter').addEventListener('change', aplicarFiltros);
+        document.getElementById('ciudadFilter').addEventListener('change', aplicarFiltros);
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarComercios();
+        });
+    </script>
+</body>
+</html>

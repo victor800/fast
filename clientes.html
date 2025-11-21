@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Clientes - Panel Administrador</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-slide-left {
+            animation: slideInLeft 0.5s ease-out;
+        }
+
+        .animate-slide-right {
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        .animate-fade {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .glass-effect {
+            background: hsla(0, 35%, 10%, 0);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2px;
+            border-radius: 1rem;
+        }
+
+        .gradient-border-content {
+            background: #1a1a2e;
+            border-radius: calc(1rem - 2px);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(102, 126, 234, 0.5);
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(102, 126, 234, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-[#0f0f1e] text-white overflow-x-hidden">
+    
+    <!-- Background Effects -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-purple-500/30 rounded-full blur-[120px] animate-float"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/30 rounded-full blur-[120px] animate-float" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-96 h-96 bg-pink-500/20 rounded-full blur-[120px] animate-float" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-0 w-72 h-screen glass-effect z-50 p-6 custom-scrollbar overflow-y-auto">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
+                WYLL
+            </h1>
+            <p class="text-sm text-gray-400">Panel de Administración</p>
+        </div>
+
+        <nav class="space-y-2">
+            <a href="comercios.html" class="flex items-center gap-4 px-4 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white transition-all hover:scale-105">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+                <span class="font-medium">Volver a Comercios</span>
+            </a>
+
+            <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-xl text-gray-400 transition-all hover:bg-white/5 hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+                <span class="font-medium">Dashboard</span>
+            </a>
+
+            <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-xl text-gray-400 transition-all hover:bg-white/5 hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span class="font-medium">Reportes</span>
+            </a>
+
+            <a href="#" class="flex items-center gap-4 px-4 py-3 rounded-xl text-gray-400 transition-all hover:bg-white/5 hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span class="font-medium">Configuración</span>
+            </a>
+        </nav>
+
+        <div class="mt-auto pt-6 border-t border-white/10">
+            <div class="flex items-center gap-3 px-4 py-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center font-bold">
+                    AD
+                </div>
+                <div>
+                    <p class="font-medium text-sm">Admin</p>
+                    <p class="text-xs text-gray-400">admin@clienthub.com</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-72 p-8 relative z-10">
+        <!-- Header -->
+        <div class="glass-effect rounded-3xl p-8 mb-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-full blur-3xl"></div>
+            <div class="relative z-10">
+                <h1 class="text-5xl font-bold mb-3 bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">
+                    Gestión de Clientes
+                </h1>
+                <p class="text-gray-400 text-lg">Administra todos los usuarios registrados en tu plataforma</p>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="glass-effect rounded-2xl p-6 hover:scale-105 transition-transform cursor-pointer">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <span class="text-green-400 text-sm font-medium">100%</span>
+                </div>
+                <h3 class="text-3xl font-bold mb-1" id="totalClientes">0</h3>
+                <p class="text-gray-400 text-sm">Total Clientes</p>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 hover:scale-105 transition-transform cursor-pointer">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <span class="text-green-400 text-sm font-medium">+12%</span>
+                </div>
+                <h3 class="text-3xl font-bold mb-1" id="clientesActivos">0</h3>
+                <p class="text-gray-400 text-sm">Activos</p>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 hover:scale-105 transition-transform cursor-pointer">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <span class="text-red-400 text-sm font-medium">-3%</span>
+                </div>
+                <h3 class="text-3xl font-bold mb-1" id="clientesInactivos">0</h3>
+                <p class="text-gray-400 text-sm">Inactivos</p>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 hover:scale-105 transition-transform cursor-pointer">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                        </svg>
+                    </div>
+                    <span class="text-purple-400 text-sm font-medium">Este mes</span>
+                </div>
+                <h3 class="text-3xl font-bold mb-1" id="nuevosMes">0</h3>
+                <p class="text-gray-400 text-sm">Nuevos Registros</p>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="glass-effect rounded-2xl p-6 mb-8">
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                <div class="relative flex-1 w-full md:max-w-md">
+                    <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="searchInput"
+                        placeholder="Buscar por nombre, email o teléfono..." 
+                        class="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-all"
+                    >
+                </div>
+
+                <div class="flex gap-3">
+                    <button class="px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                        </svg>
+                        Filtros
+                    </button>
+
+                    <button onclick="abrirModalNuevo()" class="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl text-white font-medium hover:scale-105 transition-all flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        Nuevo Cliente
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="glass-effect rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto custom-scrollbar">
+                <table class="w-full">
+                    <thead class="bg-white/5 border-b border-white/10">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-300">Cliente</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-300">Contacto</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-300">Ubicación</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-300">Estado</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-300">Registro</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-300">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientesBody" class="divide-y divide-white/5">
+                        <!-- Contenido dinámico -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="clienteModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+        <div class="glass-effect rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scrollbar animate-fade">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 id="modalTitle" class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        Nuevo Cliente
+                    </h2>
+                    <button onclick="cerrarModal()" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 transition-all flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <form id="clienteForm" class="space-y-5">
+                    <input type="hidden" id="clienteId">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Nombre Completo *</label>
+                            <input type="text" id="nombre" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-all" placeholder="Juan Pérez">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Email *</label>
+                            <input type="email" id="email" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-all" placeholder="juan@email.com">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Teléfono *</label>
+                            <input type="tel" id="telefono" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-all" placeholder="+57 300 123 4567">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Empresa</label>
+                            <input type="text" id="empresa" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-all" placeholder="Empresa S.A.">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Dirección</label>
+                        <input type="text" id="direccion" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-all" placeholder="Calle 123 #45-67">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Ciudad</label>
+                            <input type="text" id="ciudad" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-all" placeholder="Barranquilla">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Estado</label>
+                            <select id="estado" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-purple-500 transition-all">
+                                <option value="activo" class="bg-[#1a1a2e]">Activo</option>
+                                <option value="inactivo" class="bg-[#1a1a2e]">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Notas</label>
+                        <textarea id="notas" rows="3" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 transition-all resize-none" placeholder="Información adicional..."></textarea>
+                    </div>
+
+                    <div class="flex gap-3 pt-4">
+                        <button type="button" onclick="cerrarModal()" class="flex-1 px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-white hover:bg-white/10 transition-all">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="flex-1 px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl text-white font-medium hover:scale-105 transition-all">
+                            Guardar Cliente
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let clientes = [
+            {
+                id: 1,
+                nombre: "María González",
+                email: "maria.gonzalez@email.com",
+                telefono: "+57 300 123 4567",
+                empresa: "Tech Solutions SAS",
+                direccion: "Calle 72 #10-50",
+                ciudad: "Barranquilla",
+                estado: "activo",
+                notas: "Cliente premium con contrato anual",
+                fechaRegistro: "2025-01-15"
+            },
+            {
+                id: 2,
+                nombre: "Carlos Ramírez",
+                email: "carlos.ramirez@empresa.com",
+                telefono: "+57 310 987 6543",
+                empresa: "Industrias del Caribe",
+                direccion: "Carrera 50 #80-23",
+                ciudad: "Barranquilla",
+                estado: "activo",
+                notas: "Interesado en servicios de consultoría",
+                fechaRegistro: "2025-02-10"
+            },
+            {
+                id: 3,
+                nombre: "Ana Martínez",
+                email: "ana.martinez@gmail.com",
+                telefono: "+57 320 456 7890",
+                empresa: "Freelance",
+                direccion: "Calle 45 #30-15",
+                ciudad: "Barranquilla",
+                estado: "inactivo",
+                notas: "Proyecto completado, seguimiento pendiente",
+                fechaRegistro: "2024-11-20"
+            },
+            {
+                id: 4,
+                nombre: "Luis Hernández",
+                email: "luis.hernandez@startup.io",
+                telefono: "+57 315 234 5678",
+                empresa: "StartUp Innovators",
+                direccion: "Avenida 80 #45-90",
+                ciudad: "Barranquilla",
+                estado: "activo",
+                notas: "Cliente nuevo, plan básico",
+                fechaRegistro: "2025-11-05"
+            }
+        ];
+
+        let clienteEditando = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            cargarClientes();
+            actualizarEstadisticas();
+        });
+
+        function cargarClientes(filtro = '') {
+            const tbody = document.getElementById('clientesBody');
+            const clientesFiltrados = clientes.filter(c => 
+                c.nombre.toLowerCase().includes(filtro.toLowerCase()) ||
+                c.email.toLowerCase().includes(filtro.toLowerCase()) ||
+                c.telefono.includes(filtro) ||
+                (c.empresa && c.empresa.toLowerCase().includes(filtro.toLowerCase()))
+            );
+
+            if (clientesFiltrados.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-6 py-12 text-center">
+                            <div class="flex flex-col items-center justify-center">
+                                <svg class="w-16 h-16 text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <h3 class="text-xl font-semibold mb-2">No se encontraron clientes</h3>
+                                <p class="text-gray-400">Intenta con otro término de búsqueda</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = clientesFiltrados.map(cliente => `
+                <tr class="hover:bg-white/5 transition-all">
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center font-bold text-sm">
+                                ${cliente.nombre.charAt(0)}${cliente.nombre.split(' ')[1]?.charAt(0) || ''}
+                            </div>
+                            <div>
+                                <p class="font-medium">${cliente.nombre}</p>
+                                <p class="text-sm text-gray-400">${cliente.empresa || 'Sin empresa'}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <p class="text-sm">${cliente.email}</p>
+                        <p class="text-sm text-gray-400">${cliente.telefono}</p>
+                    </td>
+                    <td class="px-6 py-4">
+                        <p class="text-sm">${cliente.ciudad || 'N/A'}</p>
+                        <p class="text-sm text-gray-400">${cliente.direccion || 'Sin dirección'}</p>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium ${
+                            cliente.estado === 'activo' 
+                                ? 'bg-green-500/20 text-green-400 border border-green-500/30' 
+                                : 'bg-red-500/20 text-red-400 border border-red-500/30'
+                        }">
+                            ${cliente.estado === 'activo' ? '● Activo' : '○ Inactivo'}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <p class="text-sm">${formatearFecha(cliente.fechaRegistro)}</p>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex gap-2">
+                            <button onclick="editarCliente(${cliente.id})" class="p-2 bg-blue-500/20 text-blue-400 rounded-lg hover:bg-blue-500/30 transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </button>
+                            <button onclick="eliminarCliente(${cliente.id})" class="p-2 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500/30 transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function actualizarEstadisticas() {
+            const total = clientes.length;
+            const activos = clientes.filter(c => c.estado === 'activo').length;
+            const inactivos = clientes.filter(c => c.estado === 'inactivo').length;
+            
+            const hoy = new Date();
+            const mesActual = hoy.getMonth();
+            const añoActual = hoy.getFullYear();
+            const nuevosMes = clientes.filter(c => {
+                const fecha = new Date(c.fechaRegistro);
+                return fecha.getMonth() === mesActual && fecha.getFullYear() === añoActual;
+            }).length;
+
+            document.getElementById('totalClientes').textContent = total;
+            document.getElementById('clientesActivos').textContent = activos;
+            document.getElementById('clientesInactivos').textContent = inactivos;
+            document.getElementById('nuevosMes').textContent = nuevosMes;
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            cargarClientes(e.target.value);
+        });
+
+        function abrirModalNuevo() {
+            clienteEditando = null;
+            document.getElementById('modalTitle').textContent = 'Nuevo Cliente';
+            document.getElementById('clienteForm').reset();
+            document.getElementById('clienteId').value = '';
+            document.getElementById('clienteModal').classList.remove('hidden');
+            document.getElementById('clienteModal').classList.add('flex');
+        }
+
+        function editarCliente(id) {
+            const cliente = clientes.find(c => c.id === id);
+            if (!cliente) return;
+
+            clienteEditando = id;
+            document.getElementById('modalTitle').textContent = 'Editar Cliente';
+            document.getElementById('clienteId').value = cliente.id;
+            document.getElementById('nombre').value = cliente.nombre;
+            document.getElementById('email').value = cliente.email;
+            document.getElementById('telefono').value = cliente.telefono;
+            document.getElementById('empresa').value = cliente.empresa || '';
+            document.getElementById('direccion').value = cliente.direccion || '';
+            document.getElementById('ciudad').value = cliente.ciudad || '';
+            document.getElementById('estado').value = cliente.estado;
+            document.getElementById('notas').value = cliente.notas || '';
+            
+            document.getElementById('clienteModal').classList.remove('hidden');
+            document.getElementById('clienteModal').classList.add('flex');
+        }
+
+        function cerrarModal() {
+            document.getElementById('clienteModal').classList.add('hidden');
+            document.getElementById('clienteModal').classList.remove('flex');
+            document.getElementById('clienteForm').reset();
+            clienteEditando = null;
+        }
+
+        document.getElementById('clienteForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const clienteData = {
+                nombre: document.getElementById('nombre').value,
+                email: document.getElementById('email').value,
+                telefono: document.getElementById('telefono').value,
+                empresa: document.getElementById('empresa').value,
+                direccion: document.getElementById('direccion').value,
+                ciudad: document.getElementById('ciudad').value,
+                estado: document.getElementById('estado').value,
+                notas: document.getElementById('notas').value
+            };
+
+            if (clienteEditando) {
+                const index = clientes.findIndex(c => c.id === clienteEditando);
+                clientes[index] = { ...clientes[index], ...clienteData };
+                mostrarNotificacion('Cliente actualizado exitosamente', 'success');
+            } else {
+                const nuevoId = clientes.length > 0 ? Math.max(...clientes.map(c => c.id)) + 1 : 1;
+                const nuevoCliente = {
+                    id: nuevoId,
+                    ...clienteData,
+                    fechaRegistro: new Date().toISOString().split('T')[0]
+                };
+                clientes.push(nuevoCliente);
+                mostrarNotificacion('Cliente creado exitosamente', 'success');
+            }
+
+            cerrarModal();
+            cargarClientes();
+            actualizarEstadisticas();
+        });
+
+        function eliminarCliente(id) {
+            if (!confirm('¿Estás seguro de eliminar este cliente? Esta acción no se puede deshacer.')) {
+                return;
+            }
+
+            clientes = clientes.filter(c => c.id !== id);
+            mostrarNotificacion('Cliente eliminado exitosamente', 'error');
+            cargarClientes();
+            actualizarEstadisticas();
+        }
+
+        function formatearFecha(fecha) {
+            const f = new Date(fecha);
+            const opciones = { year: 'numeric', month: 'short', day: 'numeric' };
+            return f.toLocaleDateString('es-ES', opciones);
+        }
+
+        function mostrarNotificacion(mensaje, tipo) {
+            const colores = {
+                success: 'from-green-500 to-emerald-500',
+                error: 'from-red-500 to-pink-500',
+                info: 'from-blue-500 to-cyan-500'
+            };
+
+            const notif = document.createElement('div');
+            notif.className = `fixed top-8 right-8 px-6 py-4 bg-gradient-to-r ${colores[tipo]} rounded-xl text-white font-medium shadow-2xl z-[200] animate-fade`;
+            notif.textContent = mensaje;
+            document.body.appendChild(notif);
+
+            setTimeout(() => {
+                notif.style.opacity = '0';
+                notif.style.transform = 'translateY(-20px)';
+                notif.style.transition = 'all 0.3s ease';
+                setTimeout(() => notif.remove(), 300);
+            }, 3000);
+        }
+
+        document.getElementById('clienteModal').addEventListener('click', (e) => {
+            if (e.target.id === 'clienteModal') {
+                cerrarModal();
+            }
+        });
+    </script>
+</body>
+</html>

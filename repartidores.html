@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Repartidores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100">
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-lg min-h-screen fixed">
+            <div class="p-4 border-b">
+                <h2 class="text-xl font-bold text-orange-500">Domicilios</h2>
+            </div>
+            <nav class="mt-5 px-2">
+                <a href="dashboard.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-tachometer-alt w-5 mr-3"></i>
+                    Dashboard
+                </a>
+                <a href="comercios.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-store w-5 mr-3"></i>
+                    Comercios
+                </a>
+                <a href="repartidores.html" class="flex items-center px-4 py-3 bg-orange-500 text-white rounded-lg mb-1">
+                    <i class="fas fa-biking w-5 mr-3"></i>
+                    Repartidores
+                </a>
+                <a href="clientes.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-users w-5 mr-3"></i>
+                    Clientes
+                </a>
+                <a href="pedidos.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-shopping-bag w-5 mr-3"></i>
+                    Pedidos
+                </a>
+                <a href="tarifas.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-dollar-sign w-5 mr-3"></i>
+                    Tarifas
+                </a>
+                <a href="reportes.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-chart-line w-5 mr-3"></i>
+                    Reportes
+                </a>
+                <a href="configuracion.html" class="flex items-center px-4 py-3 text-gray-700 hover:bg-orange-50 hover:text-orange-500 rounded-lg mb-1">
+                    <i class="fas fa-cog w-5 mr-3"></i>
+                    Configuración
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-64">
+            <!-- Header -->
+            <header class="bg-white shadow-md p-6 sticky top-0 z-10">
+                <h1 class="text-3xl font-bold text-gray-800">Gestión de Repartidores</h1>
+            </header>
+
+            <!-- Content -->
+            <div class="p-6">
+                <!-- Filtros y Búsqueda -->
+                <div class="mb-6 flex justify-between items-center gap-4">
+                    <div class="flex gap-4">
+                        <input type="text" placeholder="Buscar repartidor..." class="px-4 py-2 border border-gray-300 rounded-lg w-80 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <option>Todos los estados</option>
+                            <option>Activo</option>
+                            <option>Inactivo</option>
+                            <option>En reparto</option>
+                        </select>
+                    </div>
+                    <button class="bg-orange-500 text-white px-6 py-2 rounded-lg hover:bg-orange-600 transition flex items-center gap-2">
+                        <i class="fas fa-plus"></i>
+                        Agregar Repartidor
+                    </button>
+                </div>
+
+                <!-- Estadísticas -->
+                <div class="grid grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Total Repartidores</p>
+                                <p class="text-3xl font-bold text-gray-800">23</p>
+                            </div>
+                            <i class="fas fa-biking text-4xl text-orange-500 opacity-20"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Activos Hoy</p>
+                                <p class="text-3xl font-bold text-green-600">18</p>
+                            </div>
+                            <i class="fas fa-check-circle text-4xl text-green-500 opacity-20"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">En Reparto</p>
+                                <p class="text-3xl font-bold text-blue-600">12</p>
+                            </div>
+                            <i class="fas fa-location-dot text-4xl text-blue-500 opacity-20"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Calificación Promedio</p>
+                                <p class="text-3xl font-bold text-yellow-600">4.7</p>
+                            </div>
+                            <i class="fas fa-star text-4xl text-yellow-500 opacity-20"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de Repartidores -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-gray-100 border-b">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Foto</th>
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Nombre</th>
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Teléfono</th>
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Vehículo</th>
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Estado</th>
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Entregas Hoy</th>
+                                <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Calificación</th>
+                                <th class="px-6 py-3 text-center text-sm font-semibold text-gray-700">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b hover:bg-gray-50 transition">
+                                <td class="px-6 py-4">
+                                    <img src="https://i.pravatar.cc/150?img=1" alt="Carlos Rodríguez" class="w-10 h-10 rounded-full">
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-900">Carlos Rodríguez</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">+57 301 234 5678</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Moto (KJK-789)</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">Activo</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">12</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <span class="text-sm">4.8</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <button class="text-blue-500 hover:text-blue-700 mr-3 transition" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="text-orange-500 hover:text-orange-700 mr-3 transition" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-500 hover:text-red-700 transition" title="Eliminar">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 transition">
+                                <td class="px-6 py-4">
+                                    <img src="https://i.pravatar.cc/150?img=2" alt="María González" class="w-10 h-10 rounded-full">
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-900">María González</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">+57 302 345 6789</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Bicicleta</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">En reparto</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">8</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <span class="text-sm">4.9</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <button class="text-blue-500 hover:text-blue-700 mr-3 transition" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="text-orange-500 hover:text-orange-700 mr-3 transition" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-500 hover:text-red-700 transition" title="Eliminar">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 transition">
+                                <td class="px-6 py-4">
+                                    <img src="https://i.pravatar.cc/150?img=3" alt="Juan Martínez" class="w-10 h-10 rounded-full">
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-900">Juan Martínez</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">+57 303 456 7890</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Auto (ABC-123)</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs font-medium">Inactivo</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">0</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <span class="text-sm">4.5</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <button class="text-blue-500 hover:text-blue-700 mr-3 transition" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="text-orange-500 hover:text-orange-700 mr-3 transition" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-500 hover:text-red-700 transition" title="Eliminar">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 transition">
+                                <td class="px-6 py-4">
+                                    <img src="https://i.pravatar.cc/150?img=3" alt="Juan Martínez" class="w-10 h-10 rounded-full">
+                                <td class="px-6 py-4 text-sm text-gray-900">Pedro López</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">+57 304 567 8901</td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Moto (XYZ-456)</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">Activo</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400"></i>
+                                        <span class="text-sm">4.6</span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-center">
+                                    <button class="text-blue-500 hover:text-blue-700 mr-3 transition" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="text-orange-500 hover:text-orange-700 mr-3 transition" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="text-red-500 hover:text-red-700 transition" title="Eliminar">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
