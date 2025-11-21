@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeliveryPro — Vista Mejorada</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+    :root{--glass: rgba(255,255,255,0.8)}
+    *{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+
+    /* Small visual helpers that complement Tailwind (keeps main layout with Tailwind classes) */
+    .glass-effect{background:linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));backdrop-filter: blur(8px);border:1px solid rgba(255,255,255,0.35)}
+    .card-hover{transition:transform .22s ease, box-shadow .22s ease}
+    .card-hover:hover{transform:translateY(-6px); box-shadow:0 18px 40px rgba(2,6,23,0.12)}
+    #map{height:520px; border-radius:12px}
+
+    /* timeline micro adjustments */
+    .timeline-step{position:relative}
+    .timeline-rail{position:absolute; left:28px; top:0; bottom:0; width:4px; background:linear-gradient(180deg,#eef2ff,#f8fafc); border-radius:4px}
+
+    /* responsive tweaks */
+    @media (max-width:1024px){
+      #map{height:420px}
+    }
+    @media (max-width:640px){
+      #map{height:320px}
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white py-6 shadow-lg">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="text-3xl bg-white/10 p-3 rounded-md"><i class="fas fa-truck-fast"></i></div>
+        <div>
+          <h1 class="text-2xl md:text-3xl font-extrabold">DeliveryPro</h1>
+          <p class="text-sm opacity-90">Sistema de Gestión Inteligente de Entregas</p>
+        </div>
+      </div>
+
+      <div class="glass-effect px-5 py-3 rounded-2xl text-right">
+        <div class="text-xs text-purple-100" id="currentDate"></div>
+        <div class="text-lg font-bold" id="currentTime"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main container -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <div class="grid grid-cols-12 gap-8">
+
+      <!-- Left column: orders list (compact & scrollable) -->
+      <aside class="col-span-12 lg:col-span-4">
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden h-full flex flex-col">
+          <div class="bg-gradient-to-r from-orange-500 to-red-500 text-white p-5 flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-bold">Pedidos Activos</h2>
+              <p class="text-xs opacity-90">4 pedidos en proceso</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="text-sm bg-white/10 px-3 py-2 rounded-lg">Nuevo</button>
+            </div>
+          </div>
+
+          <div class="p-4 overflow-y-auto" style="max-height:68vh">
+            <div id="ordersList" class="space-y-4">
+              <!-- Cards injected by JS -->
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center + right combined column -->
+      <section class="col-span-12 lg:col-span-8 space-y-6">
+
+        <!-- Order detail card -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+          <div class="p-6 md:p-8 bg-gradient-to-r from-purple-600 to-blue-600 text-white flex items-start justify-between gap-6">
+            <div>
+              <h2 id="orderNumber" class="text-3xl md:text-4xl font-black">#PED-001</h2>
+              <p id="orderDate" class="opacity-90 mt-1">21 de Noviembre, 2024 - 14:32</p>
+            </div>
+            <div class="glass-effect px-6 py-3 rounded-2xl text-center">
+              <p class="text-xs opacity-90">Estado Actual</p>
+              <p id="orderStatusText" class="text-2xl font-black">Preparando</p>
+            </div>
+          </div>
+
+          <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="info-card border-l-4 border-blue-500 p-4 rounded-lg">
+                  <h3 class="font-semibold">Cliente</h3>
+                  <p id="customerName" class="font-bold">Victor Martínez</p>
+                  <p id="customerPhone" class="text-sm opacity-80">+57 300 123 4567</p>
+                  <p id="customerAddress" class="text-sm mt-2 opacity-80">Calle 45 #23-67, Barrio El Prado, Barranquilla</p>
+                </div>
+
+                <div class="info-card border-l-4 border-green-500 p-4 rounded-lg">
+                  <h3 class="font-semibold">Restaurante</h3>
+                  <p id="restaurantName" class="font-bold">El Corral Hamburguesa</p>
+                  <p id="restaurantPhone" class="text-sm opacity-80">+57 305 987 6543</p>
+                  <p id="restaurantAddress" class="text-sm mt-2 opacity-80">Cra 53 #75-127</p>
+                </div>
+              </div>
+
+              <!-- Timeline simplified visual -->
+              <div class="p-4 rounded-lg bg-gray-50">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center"><i class="fas fa-route text-purple-600"></i></div>
+                  <h3 class="font-bold text-lg">Estado de la Entrega</h3>
+                </div>
+
+                <div class="relative pl-12">
+                  <div class="timeline-rail"></div>
+
+                  <div id="timelineItems" class="space-y-6">
+                    <!-- steps injected by JS -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Items resumen -->
+              <div class="bg-white rounded-lg p-4">
+                <h3 class="font-bold mb-3">Productos del Pedido</h3>
+                <div id="orderItems" class="space-y-3">
+                  <!-- items injected by JS -->
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right column: payment + actions + map small preview -->
+            <aside class="space-y-4">
+              <div class="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white rounded-2xl p-4">
+                <h4 class="font-bold">Resumen de Pago</h4>
+                <div class="mt-3 text-sm space-y-2">
+                  <div class="flex justify-between"><span>Subtotal</span><span id="subtotal">$60.500</span></div>
+                  <div class="flex justify-between"><span>Envío</span><span id="shipping">$4.900</span></div>
+                  <div class="flex justify-between text-green-300"><span>Descuento</span><span>-$5.000</span></div>
+                </div>
+                <div class="pt-3 flex items-center justify-between">
+                  <strong>TOTAL</strong>
+                  <div id="totalAmount" class="text-2xl font-black text-green-400">$63.400</div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-lg p-4 space-y-3">
+                <button onclick="updateOrderStatus(2)" class="w-full btn-action bg-yellow-500 px-3 py-2 rounded-lg font-bold">Preparando</button>
+                <button onclick="updateOrderStatus(3)" class="w-full btn-action bg-green-500 px-3 py-2 rounded-lg font-bold">Listo</button>
+                <button onclick="updateOrderStatus(4)" class="w-full btn-action bg-blue-600 px-3 py-2 rounded-lg font-bold">En Entrega</button>
+              </div>
+
+              <div class="bg-white rounded-lg p-3">
+                <div id="miniMap" style="height:180px; border-radius:8px"></div>
+                <p class="text-xs opacity-80 mt-2">Vista previa de ruta</p>
+              </div>
+
+            </aside>
+          </div>
+        </div>
+
+        <!-- Big map block -->
+        <div class="bg-white rounded-2xl shadow-xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-xl flex items-center gap-3"><i class="fas fa-map-location-dot text-green-600"></i> Seguimiento en Tiempo Real</h3>
+              <p class="text-sm opacity-80">Ubicación del repartidor y ruta de entrega</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-sm text-gray-600">Tiempo estimado</div>
+              <div id="estimatedTime" class="font-black">--</div>
+            </div>
+          </div>
+
+          <div id="map"></div>
+          <div class="grid grid-cols-3 gap-4 mt-4">
+            <div class="info-card p-3 rounded-lg">Distancia <div id="distanceDisplay" class="font-black text-lg">--</div></div>
+            <div class="info-card p-3 rounded-lg">Velocidad <div id="speedDisplay" class="font-black text-lg">--</div></div>
+            <div class="info-card p-3 rounded-lg">Acciones <div class="mt-2"><button onclick="callDelivery()" class="px-3 py-2 rounded-lg bg-indigo-600 text-white">Llamar</button></div></div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // ---- datos reducidos (tu dataset original) ----
+    const orders = [
+      { id:1, number:'#PED-001', date:'21 de Noviembre, 2024 - 14:32', customer:'Victor Martínez', customerPhone:'+57 300 123 4567', customerAddress:'Calle 45 #23-67, Barrio El Prado, Barranquilla', restaurant:'El Corral Hamburguesa', restaurantPhone:'+57 305 987 6543', restaurantAddress:'Cra 53 #75-127, Barranquilla', subtotal:'$60.500', shipping:'$4.900', total:'$63.400', instructions:'Por favor, sin cebolla', status:2, deliveryPerson:null, deliveryPhone:null, customerCoords:{lat:10.9638,lng:-74.7962}, restaurantCoords:{lat:10.9680,lng:-74.8100}, deliveryCoords:null, items:[{title:'Hamburguesa Corralita', qty:2, price:'$38.000'},{title:'Papas Fritas Grandes', qty:1, price:'$12.500'},{title:'Coca-Cola 400ml', qty:2, price:'$10.000'}] },
+      { id:2, number:'#PED-002', date:'21 de Noviembre, 2024 - 15:10', customer:'Carlos Rodríguez', customerPhone:'+57 310 456 7890', customerAddress:'Cra 52 #82-45, Barranquilla', restaurant:'Pizza Palace', restaurantPhone:'+57 305 555 1234', restaurantAddress:'Cra 54 #76-30, Barranquilla', subtotal:'$42.500', shipping:'$3.900', total:'$45.200', instructions:'Entregar rápido', status:4, deliveryPerson:'Juan Pérez', deliveryPhone:'+57 320 888 9999', customerCoords:{lat:10.9580,lng:-74.7850}, restaurantCoords:{lat:10.9700,lng:-74.8050}, deliveryCoords:{lat:10.9650,lng:-74.7920}, items:[{title:'Pizza Familiar', qty:1, price:'$42.500'}] }
+    ];
+
+    let selectedOrder = orders[0];
+
+    // Date/time
+    function updateDateTime(){
+      const now = new Date();
+      const options = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+      document.getElementById('currentDate').textContent = now.toLocaleDateString('es-ES', options);
+      document.getElementById('currentTime').textContent = now.toLocaleTimeString('es-ES');
+    }
+
+    // Render orders list
+    function renderOrdersList(){
+      const container = document.getElementById('ordersList');
+      container.innerHTML = '';
+      orders.forEach(o=>{
+        const el = document.createElement('div');
+        el.className = 'card-hover bg-white rounded-xl p-4 shadow-sm border hover:border-gray-200 cursor-pointer flex justify-between items-start';
+        el.innerHTML = `
+          <div>
+            <div class="flex items-center gap-2">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-50 to-purple-50 flex items-center justify-center"><i class="fas fa-receipt text-blue-600"></i></div>
+              <div>
+                <div class="font-bold">${o.number}</div>
+                <div class="text-xs text-gray-500">${o.date}</div>
+              </div>
+            </div>
+            <div class="text-sm mt-2 text-gray-700">${o.customer} — <span class="text-xs text-gray-500">${o.restaurant}</span></div>
+          </div>
+          <div class="text-right">
+            <div class="font-extrabold text-orange-600">${o.total}</div>
+            <div class="text-xs mt-1"><span class='badge-status bg-green-100 text-green-800 px-2 rounded-full text-xs'>${statusLabel(o.status)}</span></div>
+          </div>
+        `;
+        el.onclick = ()=>{ selectOrder(o.id); }
+        container.appendChild(el);
+      })
+    }
+
+    function statusLabel(s){
+      const map = {1:'Confirmado',2:'Preparando',3:'Listo',4:'En Camino',5:'Entregado'}; return map[s]||'--';
+    }
+
+    // Update main order display
+    function updateOrderDisplay(){
+      document.getElementById('orderNumber').textContent = selectedOrder.number;
+      document.getElementById('orderDate').textContent = selectedOrder.date;
+      document.getElementById('orderStatusText').textContent = statusLabel(selectedOrder.status);
+      document.getElementById('customerName').textContent = selectedOrder.customer;
+      document.getElementById('customerPhone').textContent = selectedOrder.customerPhone;
+      document.getElementById('customerAddress').textContent = selectedOrder.customerAddress;
+      document.getElementById('restaurantName').textContent = selectedOrder.restaurant;
+      document.getElementById('restaurantPhone').textContent = selectedOrder.restaurantPhone;
+      document.getElementById('restaurantAddress').textContent = selectedOrder.restaurantAddress;
+      document.getElementById('subtotal').textContent = selectedOrder.subtotal;
+      document.getElementById('shipping').textContent = selectedOrder.shipping;
+      document.getElementById('totalAmount').textContent = selectedOrder.total;
+
+      // items
+      const itemsEl = document.getElementById('orderItems'); itemsEl.innerHTML = '';
+      selectedOrder.items.forEach(it=>{
+        const div = document.createElement('div'); div.className='order-item p-3 rounded-lg flex justify-between items-center border-l-4';
+        div.innerHTML = `<div><div class='font-bold'>${it.title} <span class='text-orange-600'>x${it.qty}</span></div><div class='text-sm text-gray-500'>${it.price}</div></div><div class='font-black text-xl text-orange-600'>${it.price}</div>`;
+        itemsEl.appendChild(div);
+      });
+
+      // timeline
+      const timeline = document.getElementById('timelineItems'); timeline.innerHTML = '';
+      const steps = [
+        {t:'Pedido Confirmado', d:'Tu pedido ha sido recibido'},
+        {t:'Restaurante Preparando', d:'El restaurante está preparando tu pedido'},
+        {t:'Listo para Recoger', d:'Esperando que el repartidor recoja el pedido'},
+        {t:'En Camino', d:'Repartidor en ruta'},
+        {t:'Entregado', d:'Pedido completado'}
+      ];
+      steps.forEach((s,i)=>{
+        const idx=i+1; const state = (idx<selectedOrder.status? 'completed': idx===selectedOrder.status? 'active':'pending');
+        const item = document.createElement('div'); item.className='timeline-step pl-6';
+        item.innerHTML = `<div class='flex items-start gap-3'>
+          <div class='w-10 h-10 rounded-full flex items-center justify-center ${state==='completed'? 'bg-green-500 text-white': state==='active'? 'bg-yellow-400 text-white':'bg-gray-200 text-gray-600'}'>${state==='completed'?'<i class="fas fa-check"></i>': state==='active'?'<i class="fas fa-fire"></i>':'<i class="fas fa-circle"></i>'}</div>
+          <div>
+            <div class='font-bold'>${s.t}</div>
+            <div class='text-sm text-gray-500'>${s.d}</div>
+          </div>
+        </div>`;
+        timeline.appendChild(item);
+      });
+
+      updateDeliveryInfo();
+      updateMapMarkers();
+    }
+
+    function selectOrder(id){ selectedOrder = orders.find(x=>x.id===id); updateOrderDisplay(); map && fitMapToOrder(); }
+
+    // --- Map initialization ---
+    let map, restaurantMarker, customerMarker, deliveryMarker, routeLine, miniMap;
+    function initMap(){
+      const center = selectedOrder.restaurantCoords;
+      map = L.map('map',{zoomControl:false}).setView([center.lat, center.lng], 13);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+
+      // mini map
+      miniMap = L.map('miniMap',{attributionControl:false, zoomControl:false}).setView([center.lat, center.lng], 13);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(miniMap);
+
+      updateMapMarkers();
+    }
+
+    function updateMapMarkers(){
+      if(!map) return;
+      // clear
+      [restaurantMarker, customerMarker, deliveryMarker, routeLine].forEach(x=>{ if(x) map.removeLayer(x); if(x) miniMap && miniMap.removeLayer(x); });
+
+      const restI = L.divIcon({html:`<div style='background:#10b981;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;border:3px solid white'><i class='fas fa-store'></i></div>`, className:'', iconSize:[42,42]});
+      const custI = L.divIcon({html:`<div style='background:#3b82f6;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;border:3px solid white'><i class='fas fa-home'></i></div>`, className:'', iconSize:[42,42]});
+      const delI = L.divIcon({html:`<div style='background:#f59e0b;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;border:4px solid white'><i class='fas fa-motorcycle'></i></div>`, className:'', iconSize:[48,48]});
+
+      restaurantMarker = L.marker([selectedOrder.restaurantCoords.lat, selectedOrder.restaurantCoords.lng],{icon:restI}).addTo(map).bindPopup(`<b>${selectedOrder.restaurant}</b><br>${selectedOrder.restaurantAddress}`);
+      customerMarker = L.marker([selectedOrder.customerCoords.lat, selectedOrder.customerCoords.lng],{icon:custI}).addTo(map).bindPopup(`<b>${selectedOrder.customer}</b><br>${selectedOrder.customerAddress}`);
+
+      // mini map markers
+      L.marker([selectedOrder.restaurantCoords.lat, selectedOrder.restaurantCoords.lng],{icon:restI}).addTo(miniMap);
+      L.marker([selectedOrder.customerCoords.lat, selectedOrder.customerCoords.lng],{icon:custI}).addTo(miniMap);
+
+      if(selectedOrder.deliveryCoords){
+        deliveryMarker = L.marker([selectedOrder.deliveryCoords.lat, selectedOrder.deliveryCoords.lng],{icon:delI}).addTo(map).bindPopup(`<b>${selectedOrder.deliveryPerson}</b>`);
+        routeLine = L.polyline([[selectedOrder.deliveryCoords.lat, selectedOrder.deliveryCoords.lng],[selectedOrder.customerCoords.lat, selectedOrder.customerCoords.lng]],{color:'#f59e0b',weight:4,opacity:0.8}).addTo(map);
+        // fit bounds
+        const bounds = L.latLngBounds([ [selectedOrder.restaurantCoords.lat, selectedOrder.restaurantCoords.lng], [selectedOrder.customerCoords.lat, selectedOrder.customerCoords.lng], [selectedOrder.deliveryCoords.lat, selectedOrder.deliveryCoords.lng] ]);
+        map.fitBounds(bounds, {padding:[60,60]});
+        miniMap.setView([selectedOrder.deliveryCoords.lat, selectedOrder.deliveryCoords.lng], 13);
+      } else {
+        const bounds = L.latLngBounds([ [selectedOrder.restaurantCoords.lat, selectedOrder.restaurantCoords.lng], [selectedOrder.customerCoords.lat, selectedOrder.customerCoords.lng] ]);
+        map.fitBounds(bounds, {padding:[60,60]});
+        miniMap.setView([selectedOrder.restaurantCoords.lat, selectedOrder.restaurantCoords.lng], 13);
+      }
+    }
+
+    function fitMapToOrder(){ updateMapMarkers(); }
+
+    function calculateDistance(){ if(!selectedOrder.deliveryCoords) return '--';
+      const lat1=selectedOrder.deliveryCoords.lat, lon1=selectedOrder.deliveryCoords.lng, lat2=selectedOrder.customerCoords.lat, lon2=selectedOrder.customerCoords.lng; const R=6371; const dLat=(lat2-lat1)*Math.PI/180; const dLon=(lon2-lon1)*Math.PI/180; const a=Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2; const c=2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)); return (R*c).toFixed(1);
+    }
+    function calculateTime(distance){ if(distance==='--') return '--'; const avg=45; const hours=parseFloat(distance)/avg; const mins=Math.round(hours*60); return mins>0? mins:5; }
+
+    function updateDeliveryInfo(){ const distance = calculateDistance(); document.getElementById('distanceDisplay').textContent = distance; document.getElementById('estimatedTime').textContent = distance==='--'? '--' : calculateTime(distance); document.getElementById('speedDisplay').textContent = selectedOrder.deliveryCoords? '45':'--';
+      const info = document.getElementById('deliveryPersonInfo'); if(selectedOrder.deliveryPerson){ info && (info.innerHTML = `<div class='text-center py-4 px-2 bg-green-50 rounded-lg'><div class='font-bold text-green-800'>${selectedOrder.deliveryPerson}</div><div class='text-xs'>${selectedOrder.deliveryPhone}</div></div>`); }
+    }
+
+    function updateOrderStatus(newStatus){ selectedOrder.status=newStatus; if(newStatus===3){ // assign deliverer simulation
+      selectedOrder.deliveryPerson='Juan Pérez'; selectedOrder.deliveryPhone='+57 320 888 9999'; selectedOrder.deliveryCoords={lat:selectedOrder.restaurantCoords.lat+0.001, lng:selectedOrder.restaurantCoords.lng-0.002};
+    }
+      updateOrderDisplay(); alert('Orden actualizada: '+statusLabel(newStatus));
+    }
+
+    function callDelivery(){ if(selectedOrder.deliveryPhone) window.location.href = 'tel:'+selectedOrder.deliveryPhone; else alert('No hay repartidor asignado'); }
+
+    // init
+    window.addEventListener('load', ()=>{ updateDateTime(); setInterval(updateDateTime,1000); renderOrdersList(); updateOrderDisplay(); setTimeout(initMap,100); });
+  </script>
+</body>
+</html>
